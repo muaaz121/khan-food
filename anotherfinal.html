@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khan Der Khan - Best Pizza in Dhaka</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #111; color: #fff; scroll-behavior: smooth; }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.9); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; backdrop-filter: blur(10px);
+    }
+    .logo-nav { font-size: 2.5rem; font-weight: 900; color: #ff3838; letter-spacing: 5px; }
+    .nav-links a { color: white; text-decoration: none; margin: 0 20px; font-size: 1.2rem; font-weight: 600; transition: 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: #ff3838; }
+
+    /* Hero Section */
+    #home {
+      height: 100vh; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600') center/cover;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+    .hero-logo { font-size: 7rem; font-weight: 900; color: #ff3838; text-shadow: 0 0 40px #000; letter-spacing: 10px; }
+    .hero-tagline { font-size: 2.5rem; margin: 20px 0; }
+    .hero-desc { font-size: 1.4rem; max-width: 800px; margin: 20px 0; }
+    .pizza-gallery { display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; justify-content: center; }
+    .pizza-gallery img { width: 300px; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(255,56,56,0.4); }
+
+    .container { max-width: 1300px; margin: 0 auto; padding: 100px 20px 50px; }
+    h2 { text-align: center; font-size: 3.5rem; margin: 60px 0 50px; color: #ff3838; }
+
+    /* Menu */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 80px; }
+    .pizza-card { background: #1e1e1e; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(255,56,56,0.2); transition: 0.4s; text-align: center; }
+    .pizza-card:hover { transform: translateY(-15px); }
+    .pizza-card img { width: 100%; height: 240px; object-fit: cover; }
+    .pizza-info { padding: 25px; }
+    .pizza-name { font-size: 1.9rem; color: #ff3838; margin-bottom: 10px; }
+    .price { font-size: 2.2rem; color: #ff3838; font-weight: bold; }
+    .add-btn { background: #ff3838; color: white; border: none; padding: 14px 30px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 15px; }
+    .add-btn:hover { background: #ff5555; }
+
+    .customizer { background: #1e1e1e; padding: 50px; border-radius: 20px; box-shadow: 0 10px 40px rgba(255,56,56,0.3); max-width: 1000px; margin: 0 auto 100px; }
+    .step { margin-bottom: 40px; padding: 30px; background: #222; border-radius: 15px; }
+    .options { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px; }
+    .option { background: #333; padding: 18px 35px; border-radius: 50px; cursor: pointer; min-width: 150px; transition: 0.3s; }
+    .option.active, .option:hover { background: #ff3838; transform: translateY(-8px); }
+    .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+    .checkbox-item { background: #333; padding: 20px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; }
+    .checkbox-item input { transform: scale(1.8); accent-color: #ff3838; }
+    .btn { width: 100%; padding: 20px; background: #ff3838; color: white; border: none; border-radius: 50px; font-size: 1.6rem; font-weight: bold; cursor: pointer; margin-top: 30px; }
+    .btn:hover { background: #ff5555; }
+
+    /* About */
+    #about { background: #1a1a1a; padding: 100px 20px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 60px; }
+    .team-member { text-align: center; background: #222; padding: 30px; border-radius: 20px; }
+    .team-member h3 { font-size: 1.8rem; color: #ff3838; margin: 15px 0; }
+    .team-member p { color: #aaa; }
+    .branches { margin-top: 80px; text-align: center; }
+    .branches h3 { font-size: 2.5rem; color: #ff3838; margin-bottom: 40px; }
+    .branch-list { display: flex; justify-content: center; gap: 100px; flex-wrap: wrap; }
+    .branch { background: #222; padding: 30px 50px; border-radius: 20px; font-size: 1.5rem; }
+
+    /* Contact */
+    #contact { padding: 120px 20px; text-align: center; background: #0f0f0f; }
+    .contact-details { font-size: 1.6rem; line-height: 2.4; max-width: 800px; margin: 0 auto; }
+    .contact-details a { color: #ff3838; text-decoration: none; font-weight: bold; }
+    .contact-details a:hover { text-decoration: underline; }
+    .fb-page-btn { display: inline-block; margin-top: 40px; background: #1877f2; color: white; padding: 18px 40px; border-radius: 50px; font-size: 1.5rem; font-weight: bold; }
+    .fb-page-btn:hover { background: #166fe5; }
+
+    /* Order History */
+    #history { padding: 100px 20px; background: #1a1a1a; }
+    .history-item { background: #222; padding: 30px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 5px 20px rgba(255,56,56,0.2); }
+    .history-date { font-size: 1.3rem; color: #ff3838; margin-bottom: 10px; }
+    .history-total { font-size: 1.8rem; font-weight: bold; color: #ff3838; text-align: right; }
+
+    /* Cart */
+    .cart { position: fixed; right: 20px; top: 100px; background: #1e1e1e; padding: 30px; border-radius: 20px; width: 380px; box-shadow: 0 0 40px rgba(255,56,56,0.5); z-index: 999;
+      opacity: 0; visibility: hidden; transform: translateX(400px); transition: all 0.5s ease;
+    }
+    .cart.visible { opacity: 1; visibility: visible; transform: translateX(0); }
+    #total-price { font-size: 2.5rem; color: #ff3838; margin: 20px 0; text-align: center; }
+
+    .checkout-section { display: none; }
+    .checkout-section.active { display: block; }
+    .order-success { text-align: center; padding: 150px 20px; display: none; }
+    .order-success.show { display: block; }
+
+    footer { background: #000; padding: 70px 20px 40px; text-align: center; border-top: 3px solid #ff3838; }
+    .footer-logo { font-size: 3.5rem; color: #ff3838; font-weight: 900; letter-spacing: 8px; margin-bottom: 20px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-logo { font-size: 4rem; }
+      .cart { position: static; width: 100%; margin-top: 50px; transform: none !important; }
+      .cart.visible { opacity: 1; visibility: visible; }
+      .pizza-gallery img { width: 90%; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav>
+    <div class="logo-nav"></div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#history">Order History</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section id="home">
+    <div class="hero-logo">KHAN DER KHAN</div>
+    <p class="hero-tagline">Taste the Royal Flavor of Pizza!</p>
+    <p class="hero-desc">Handcrafted with love | Fresh ingredients | Delivered hot in 30 mins<br>Best Pizza in Khilkhet & Uttara – Since 2024</p>
+    <div class="pizza-gallery">
+      <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=800" alt="Hot Pizza">
+      <img src="https://images.unsplash.com/photo-1571066811602-716837d681de?w=800" alt="Cheesy Pizza">
+      <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800" alt="Pepperoni Pizza">
+    </div>
+  </section>
+
+  <div class="container">
+
+    <section id="menu">
+      <h2>Our Signature Pizzas</h2>
+      <div class="menu-grid">
+        <div class="pizza-card">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800" alt="Margherita">
+          <div class="pizza-info">
+            <div class="pizza-name">Margherita Classic</div>
+            <p>Tomato, Mozzarella, Basil</p>
+            <div class="price">৳650</div>
+            <button class="add-btn" onclick="addToCart('Margherita Classic', 650)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="pizza-card">
+          <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800" alt="Pepperoni">
+          <div class="pizza-info">
+            <div class="pizza-name">Pepperoni Feast</div>
+            <p>Double Pepperoni & Cheese</p>
+            <div class="price">৳850</div>
+            <button class="add-btn" onclick="addToCart('Pepperoni Feast', 850)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="pizza-card">
+          <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800" alt="Veg Supreme">
+          <div class="pizza-info">
+            <div class="pizza-name">Veg Supreme</div>
+            <p>Fresh Veggies Overload</p>
+            <div class="price">৳750</div>
+            <button class="add-btn" onclick="addToCart('Veg Supreme', 750)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="pizza-card">
+          <img src="https://images.unsplash.com/photo-1571066811602-716837d681de?w=800" alt="Chicken Tikka">
+          <div class="pizza-info">
+            <div class="pizza-name">Chicken Tikka Blast</div>
+            <p>Desi Style Chicken Tikka</p>
+            <div class="price">৳950</div>
+            <button class="add-btn" onclick="addToCart('Chicken Tikka Blast', 950)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <h2>Build Your Own Pizza</h2>
+      <div class="customizer">
+        <div class="step">
+          <h3>1. Choose Size</h3>
+          <div class="options" id="size-options">
+            <div class="option active" data-price="450">Small (8")</div>
+            <div class="option" data-price="750">Medium (12")</div>
+            <div class="option" data-price="1100">Large (16")</div>
+          </div>
+        </div>
+        <div class="step">
+          <h3>2. Add Toppings</h3>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><span>Mushroom</span> +৳60<input type="checkbox" data-price="60"></label>
+            <label class="checkbox-item"><span>Chicken</span> +৳120<input type="checkbox" data-price="120"></label>
+            <label class="checkbox-item"><span>Onion</span> +৳40<input type="checkbox" data-price="40"></label>
+            <label class="checkbox-item"><span>Olive</span> +৳80<input type="checkbox" data-price="80"></label>
+            <label class="checkbox-item"><span>Capsicum</span> +৳50<input type="checkbox" data-price="50"></label>
+            <label class="checkbox-item"><span>Extra Cheese</span> +৳100<input type="checkbox" data-price="100"></label>
+          </div>
+        </div>
+        <div class="step">
+          <h3>3. Sauces & Drinks</h3>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><span>Oregano</span> Free<input type="checkbox" data-price="0"></label>
+            <label class="checkbox-item"><span>BBQ Sauce</span> +৳40<input type="checkbox" data-price="40"></label>
+            <label class="checkbox-item"><span>Coke 500ml</span> +৳50<input type="checkbox" data-price="50"></label>
+          </div>
+        </div>
+        <button class="btn" onclick="addCustomPizza()">Add Custom Pizza to Cart</button>
+      </div>
+    </section>
+
+    <!-- Order History -->
+    <section id="history">
+      <h2>Your Order History</h2>
+      <div id="history-list" style="max-width:900px;margin:0 auto;">
+        <p style="text-align:center;color:#888;font-size:1.5rem;">No orders yet. Start ordering delicious pizza!</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Khan Der Khan</h2>
+      <p style="text-align:center; font-size:1.4rem; max-width:900px; margin:0 auto 60px;">We are a family-run pizza business dedicated to serving the most delicious, fresh, and royal-tasting pizzas in Dhaka!</p>
+      <div class="team-grid">
+        <div class="team-member"><h3>Afif Muhammad</h3><p>CEO & Founder</p></div>
+        <div class="team-member"><h3>Muaaz</h3><p>Manager</p></div>
+        <div class="team-member"><h3>Suaad</h3><p>Assistant Manager</p></div>
+        <div class="team-member"><h3>Fatima</h3><p>Head Chef</p></div>
+        <div class="team-member"><h3>Faiad</h3><p>Assistant Chef</p></div>
+      </div>
+      <div class="branches">
+        <h3>Our Branches</h3>
+        <div class="branch-list">
+          <div class="branch">Khilkhet, Dhaka</div>
+          <div class="branch">Uttara, Dhaka</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <div class="contact-details">
+        <p><strong>Email:</strong> <a href="mailto:muaazkhan502@gmail.com">muaazkhan502@gmail.com</a></p>
+        <p><strong>Mobile / WhatsApp:</strong> <a href="tel:01735887118">01735-887118</a> | <a href="tel:01601241100">01601-241100</a></p>
+        <p><strong>Delivery Hours:</strong> 12:00 PM – 11:00 PM (Everyday)</p>
+        <a href="https://www.facebook.com/profile.php?id=100063737637028" target="_blank" class="fb-page-btn"><i class="fab fa-facebook-f"></i> Like Our Facebook Page</a>
+      </div>
+    </section>
+
+    <div id="checkout-section" class="checkout-section">
+      <div class="customizer" style="max-width:900px;margin:0 auto;">
+        <h2 style="text-align:center;margin-bottom:40px;">Checkout</h2>
+        <div class="step"><h3>Delivery Info</h3>
+          <input type="text" placeholder="Full Name" style="width:100%;padding:18px;margin:10px 0;border-radius:15px;background:#333;border:none;color:#fff;">
+          <input type="text" placeholder="Phone Number" style="width:100%;padding:18px;margin:10px 0;border-radius:15px;background:#333;border:none;color:#fff;">
+          <textarea placeholder="Delivery Address" style="width:100%;padding:18px;margin:10px 0;height:120px;border-radius:15px;background:#333;border:none;color:#fff;"></textarea>
+        </div>
+        <div class="step"><h3>Payment Method</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;">
+            <div style="background:#222;padding:30px;border-radius:15px;text-align:center;border:3px solid #ff3838;" class="active">Cash on Delivery</div>
+            <div style="background:#222;padding:30px;border-radius:15px;text-align:center;">bKash</div>
+            <div style="background:#222;padding:30px;border-radius:15px;text-align:center;">Nagad</div>
+            <div style="background:#222;padding:30px;border-radius:15px;text-align:center;">Card</div>
+          </div>
+        </div>
+        <button class="btn" onclick="placeOrder()">Place Order – ৳<span id="final-total">0</span></button>
+      </div>
+    </div>
+
+    <div class="order-success" id="success-section">
+      <h1 style="color:#ff3838;font-size:5rem;">Order Placed Successfully! 🎉</h1>
+      <p style="font-size:2rem;">Total: ৳<span id="success-total">0</span></p>
+      <button class="btn" onclick="location.reload()">Order Again</button>
+    </div>
+
+  </div>
+
+  <div class="cart" id="cart">
+    <h3>Your Cart</h3>
+    <div id="cart-items">Cart is empty</div>
+    <div id="total-price">৳ 0</div>
+    <button class="btn" onclick="goToCheckout()">Checkout →</button>
+  </div>
+
+  <footer>
+    <div class="footer-logo">KHAN DER KHAN</div>
+    <div class="footer-info">
+      <p>Email: <a href="mailto:muaazkhan502@gmail.com">muaazkhan502@gmail.com</a></p>
+      <p>Phone: <a href="tel:01735887118">01735-887118</a> | <a href="tel:01601241100">01601-241100</a></p>
+      <p>Branches: Khilkhet & Uttara, Dhaka</p>
+    </div>
+    <div class="social-icon">
+      <a href="https://www.facebook.com/profile.php?id=100063737637028" target="_blank"><i class="fab fa-facebook-square"></i></a>
+    </div>
+    <p style="margin-top:30px;color:#666;">© 2025 Khan Der Khan • All Rights Reserved</p>
+  </footer>
+
+  <script>
+    let total = 0;
+    let currentOrder = [];
+    const cartItems = document.getElementById('cart-items');
+    const cart = document.getElementById('cart');
+    let orderHistory = JSON.parse(localStorage.getItem('khanderkhan_orders')) || [];
+
+    cart.classList.remove('visible');
+
+    function showHistory() {
+      const list = document.getElementById('history-list');
+      list.innerHTML = '';
+      if (orderHistory.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#888;font-size:1.5rem;">No orders yet. Start ordering delicious pizza!</p>';
+        return;
+      }
+      orderHistory.forEach(order => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = `
+          <div class="history-date">Ordered on: ${order.date}</div>
+          <p><strong>Items:</strong> ${order.items}</p>
+          <div class="history-total">Total: ৳${order.total}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    window.addEventListener('load', showHistory);
+
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      ['home','menu','about','history','contact'].forEach(sec => {
+        const el = document.getElementById(sec);
+        if (el && window.scrollY >= el.offsetTop - 150) current = sec;
+      });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === `#${current}`) a.classList.add('active');
+      });
+    });
+
+    function showCart() {
+      cart.classList.add('visible');
+    }
+
+    function addToCart(name, price) {
+      total += price;
+      currentOrder.push({name, price});
+      cartItems.innerHTML += `<div style="padding:10px 0;border-bottom:1px solid #555;">${name} → ৳${price}</div>`;
+      updateTotal();
+      showCart();
+      alert(name + " added to cart!");
+    }
+
+    function addCustomPizza() {
+      const size = document.querySelector('#size-options .active').innerText;
+      const basePrice = parseInt(document.querySelector('#size-options .active').dataset.price);
+      let extra = 0;
+      let toppings = [];
+      document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+        const p = parseInt(cb.dataset.price || 0);
+        if (p > 0) extra += p;
+        toppings.push(cb.parentElement.querySelector('span').innerText);
+      });
+      const customTotal = basePrice + extra;
+      const toppingStr = toppings.length ? toppings.join(', ') : 'Plain';
+      addToCart(`${size} Custom Pizza (${toppingStr})`, customTotal);
+    }
+
+    function updateTotal() {
+      document.getElementById('total-price').innerText = `৳ ${total}`;
+      const final = document.getElementById('final-total');
+      const success = document.getElementById('success-total');
+      if (final) final.innerText = total;
+      if (success) success.innerText = total;
+    }
+
+    function placeOrder() {
+      if (currentOrder.length === 0) return alert("Cart is empty!");
+
+      const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      const itemsList = currentOrder.map(item => item.name).join(', ');
+      const order = { date, items: itemsList, total };
+
+      orderHistory.unshift(order);
+      localStorage.setItem('khanderkhan_orders', JSON.stringify(orderHistory));
+      showHistory();
+
+      total = 0;
+      currentOrder = [];
+      cartItems.innerHTML = 'Cart is empty';
+      updateTotal();
+
+      document.getElementById('checkout-section').style.display = 'none';
+      document.getElementById('success-section').classList.add('show');
+    }
+
+    function goToCheckout() {
+      if (total === 0) return alert("Cart is empty!");
+      document.getElementById('checkout-section').classList.add('active');
+      document.getElementById('checkout-section').scrollIntoView({behavior:'smooth'});
+    }
+
+    document.querySelectorAll('#size-options .option').forEach(o => o.addEventListener('click', function() {
+      document.querySelectorAll('#size-options .option').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    }));
+
+    updateTotal();
+  </script>
+</body>
+</html>
